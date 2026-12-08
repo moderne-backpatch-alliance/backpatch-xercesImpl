@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.11.0.1-backpatch-00001
+release: 2.11.0.1-backpatch-00002
 baseline: v2.11.0+backpatch.baseline
 fixes:
   - cve: CVE-2020-14338
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - xerces:xercesImpl
-    note: New in this release; ported onto 2.11.0; fixed at 2.11.0.1-backpatch-00001 (backpatch-xercesImpl@420e749..b1f15c1).
+    note: Carried from 2.11.0.1-backpatch-00001; ported onto 2.11.0; fixed at 2.11.0.1-backpatch-00001 (backpatch-xercesImpl@420e749..b1f15c1).
+  - cve: CVE-2022-23437
+    upstream_fix_url: https://github.com/apache/xerces-j/commit/da8efa66241dd63cb34eacb22bc28c3469af91a6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-23437
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-xercesImpl/compare/d18bfd2~1...cb8b58f
+    basis: backport
+    artifacts:
+      - xerces:xercesImpl
+    note: New in this release; ported onto 2.11.0; fixed at 2.11.0.1-backpatch-00002 (backpatch-xercesImpl@d18bfd2..cb8b58f).
 tests:
-  commit: b1f15c1aa845e0f3a11557fc1c75f072e2715911
+  commit: cb8b58f7c7d6d0e88cb303269aeb5eb795f6dc1b
   command: "JAVA_HOME=<jdk-7> /bin/bash <alliance>/work/internal/2026-11-19/release/bin-java/xerces-2.11.sh suite <m2>: the tag's build.xml tests target under its bundled Ant 1.7.1 with javac source and target 1.3, then every entry of its test target, then our own JUnit classes that target does not list (scanner.CarriageReturnAtEntityEndTest from 00002); the report decides -Dbackpatch.exclude=schema.config.IgnoreXSIType_C_C_Test#testSetTrueDocument,schema.config.IgnoreXSIType_C_C_Test#testSetTrueFragment,schema.config.IgnoreXSIType_C_AC_Test#testSetTrueDocument,schema.config.IgnoreXSIType_C_AC_Test#testSetTrueFragment,schema.config.IgnoreXSIType_C_CA_Test#testSetTrueDocument,schema.config.IgnoreXSIType_C_CA_Test#testSetTrueFragment,schema.config.UseGrammarPoolOnly_True_Test#testUsingOnlyGrammarPool"
   runtime: Azul Zulu (Java 1.7.0_352), Apache Ant 1.7.1 of the repository (tools/), macOS
-  report: xercesImpl-2.11.0.1-backpatch-00001-tests.zip
-  report_sha256: 8a55a3bdd2f71df765b7e44efc834daa215d1633a2847a458485c74172e5e258
+  report: xercesImpl-2.11.0.1-backpatch-00002-tests.zip
+  report_sha256: 678ea86dd0a39145f6c88383d44c8dd2cb129816782cb01ca65f77c84678030a
   result: pass
-  note: "183 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Left out of the run as accepted exceptions: schema.config.IgnoreXSIType_C_C_Test#testSetTrueDocument (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_C_Test#testSetTrueFragment (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_AC_Test#testSetTrueDocument (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_AC_Test#testSetTrueFragment (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_CA_Test#testSetTrueDocument (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_CA_Test#testSetTrueFragment (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.UseGrammarPoolOnly_True_Test#testUsingOnlyGrammarPool (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved)."
+  note: "185 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Left out of the run as accepted exceptions: schema.config.IgnoreXSIType_C_C_Test#testSetTrueDocument (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_C_Test#testSetTrueFragment (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_AC_Test#testSetTrueDocument (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_AC_Test#testSetTrueFragment (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_CA_Test#testSetTrueDocument (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.IgnoreXSIType_C_CA_Test#testSetTrueFragment (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved); schema.config.UseGrammarPoolOnly_True_Test#testUsingOnlyGrammarPool (red on the unmodified Xerces-J_2_11_0 tag: the tag's XMLSchemaValidator reports [validity] partial where this upstream test (unchanged since 2006) expects none; the tag's own behaviour, no local service involved)."
